@@ -7,7 +7,7 @@
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
   // ?data=demo reads local sample data, on a development server only
   const demo = local && params.get("data");
-  const RAW = demo ? `./${demo}` : `https://raw.githubusercontent.com/${REPO}/main`;
+  const RAW = demo ? `/${demo}` : `https://raw.githubusercontent.com/${REPO}/main`;
   const API = demo ? null : `https://api.github.com/repos/${REPO}`;
   const DAY = 86_400_000;
 
@@ -96,15 +96,18 @@
   }
 
   const loadIncidents = async () => {
-    const issues = await cached("incidents", `${API}/issues?labels=status&state=all&per_page=50`);
+    const issues = await cached("incidents", `${API}/issues?labels=status&state=all&per_page=100`);
     return issues.filter(i => !i.pull_request).map(i => ({
-      title: i.title.replace(/^[^\p{L}\p{N}]+/u, ""),
+      // Upptime titles: "🛑 Website is down", "⚠️ Website has degraded performance"
+      service: i.title.replace(/^[^\p{L}\p{N}]+/u, "").replace(/ (is down|has degraded performance)$/, ""),
+      cause: /HTTP code: ([45]\d\d)/.exec(i.body ?? "")?.[1].replace(/^/, "HTTP ") ?? "",
       down: !/degraded/i.test(i.title),
       url: i.html_url,
       start: Date.parse(i.created_at),
       end: i.closed_at ? Date.parse(i.closed_at) : null,
-    })).filter(i => !i.end || Date.now() - i.start < 90 * DAY);
+    })).sort((a, b) => b.start - a.start);
   };
+  const recent = i => !i.end || Date.now() - i.start < 90 * DAY;
   const loadLastCheck = async () => {
     const r = await cached("runs", `${API}/actions/workflows/uptime.yml/runs?status=success&per_page=1`);
     return r.workflow_runs[0] ? Date.parse(r.workflow_runs[0].updated_at) : null;
@@ -189,28 +192,76 @@
     $("sp-uptime").textContent = uptime == null ? "—" : `${uptime.toFixed(2)} %`;
     $("sp-online").textContent = `${up + slow}/${services.length}`;
     $("sp-latency").textContent = ms == null ? "—" : `${Math.round(ms)} ms`;
-    $("sp-incidents").textContent = incidents ? String(incidents.length) : "—";
+    $("sp-incidents").textContent = incidents ? String(incidents.filter(recent).length) : "—";
   }
 
-  function drawIncidents() {
+  // ---------- Incident history (incidents/) ----------
+  const HISTORY = $("in-list");
+
+  function incident(i) {
+    const day = { day: "numeric", month: "short" }, hour = { hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+    const text = (t, f) => new Date(t).toLocaleString("en", f);
+    const sameDay = i.end && new Date(i.start).toDateString() === new Date(i.end).toDateString();
+    const span = `${text(i.start, hour)} – ${i.end ? text(i.end, sameDay ? hour : { ...day, ...hour }) : "now"}`;
+    return el("li", `${i.down ? "down" : "slow"}${i.end ? "" : " live"}`,
+      el("div", "in-date", el("strong", "", text(i.start, day)), el("span", "", span)),
+      el("div", "in-what", el("strong", "", i.service), el("span", "", i.down ? "Outage" : "Slow responses", i.cause ? ` · ${i.cause}` : "")),
+      i.end ? el("span", "in-time", duration((i.end - i.start) / 60_000)) : pill("down", "Ongoing"),
+      Object.assign(link(i.url, "Details"), { className: "in-more", ariaLabel: `Details of the ${i.service} incident on GitHub` }));
+  }
+
+  function drawHistory() {
     const { incidents } = data;
-    const box = $("sp-log");
-    if (!incidents) {
-      box.replaceChildren(el("div", "sp-calm", el("span", "", "The incident list cannot be loaded right now. ", link(`https://github.com/${REPO}/issues?q=label%3Astatus`, "See it on GitHub"))));
-      return;
-    }
-    $("sp-inc-count").textContent = `(${incidents.length})`;
-    if (!incidents.length) {
+    const live = incidents.filter(i => !i.end);
+    const e = live.some(i => i.down) ? "down" : live.length ? "slow" : "up";
+    $("sp-hero").dataset.state = e;
+    $("sp-orb").className = `sp-orb ${e}`;
+    $("sp-icon").setAttribute("href", e === "up" ? "#i-check" : "#i-alert");
+    $("sp-title").textContent = live.length ? `${live.length} ongoing incident${live.length > 1 ? "s" : ""}` : "No ongoing incident";
+    document.title = "Incident history · Mistly Status";
+    const lengths = incidents.filter(i => i.end).map(i => (i.end - i.start) / 60_000);
+    $("in-recent").textContent = String(incidents.filter(recent).length);
+    $("in-total").textContent = incidents.length === 100 ? "100+" : String(incidents.length);
+    $("in-average").textContent = lengths.length ? duration(lengths.reduce((a, b) => a + b, 0) / lengths.length) : "—";
+    $("in-longest").textContent = lengths.length ? duration(Math.max(...lengths)) : "—";
+
+    const select = $("in-service"), chosen = select.value;
+    const names = [...new Set(incidents.map(i => i.service))].sort();
+    select.replaceChildren(new Option("All services", ""), ...names.map(n => new Option(n, n)));
+    select.value = names.includes(chosen) ? chosen : "";
+    select.disabled = !names.length;
+    const shown = incidents.filter(i => !select.value || i.service === select.value);
+    $("in-count").textContent = `(${shown.length})`;
+
+    if (!shown.length) {
       const calm = el("div", "sp-calm");
       calm.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>';
-      calm.append(el("span", "", "No incident in the last 90 days."));
-      box.replaceChildren(calm);
+      calm.append(el("span", "", "No incident recorded so far."));
+      HISTORY.replaceChildren(el("div", "in-empty", calm));
       return;
     }
-    box.replaceChildren(el("ol", "sp-timeline", ...incidents.map(i => el("li", i.down ? "down" : "slow",
-      el("span", "sp-when", new Date(i.start).toLocaleString("en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })),
-      el("div", "sp-inc", el("strong", "", link(i.url, i.title)),
-        i.end ? pill("up", `Resolved · ${duration((i.end - i.start) / 60_000)}`) : pill("down", "Ongoing"))))));
+    const months = new Map();
+    for (const i of shown) {
+      const m = new Date(i.start).toLocaleString("en", { month: "long", year: "numeric" });
+      months.set(m, [...(months.get(m) ?? []), i]);
+    }
+    HISTORY.replaceChildren(...[...months].map(([m, l]) => el("section", "in-month",
+      el("h3", "", m, el("span", "n", String(l.length))), el("ol", "", ...l.map(incident)))));
+  }
+
+  async function refreshHistory() {
+    const [incidents, checked] = await Promise.allSettled([loadIncidents(), loadLastCheck()]);
+    if (incidents.status === "rejected") {
+      $("sp-error").replaceChildren("The incidents cannot be loaded right now. ", link(`https://github.com/${REPO}/issues?q=label%3Astatus`, "See them on GitHub"));
+      if (!data) {
+        $("sp-title").textContent = "History unavailable";
+        $("sp-age").textContent = "GitHub did not answer";
+      }
+      return;
+    }
+    $("sp-error").textContent = "";
+    data = { incidents: incidents.value, checked: checked.value ?? data?.checked ?? null };
+    drawHistory(); drawAge();
   }
 
   function drawAge() {
@@ -238,7 +289,7 @@
       incidents: incidents.value ?? data?.incidents ?? null,
       checked: checked.value ?? data?.checked ?? null,
     };
-    drawHero(); drawServices(); drawIncidents(); drawAge();
+    drawHero(); drawServices(); drawAge();
     // The row did not exist when the browser looked for it
     if (first) document.querySelector(".sp-row.on")?.scrollIntoView({ behavior: "instant", block: "center" });
   }
@@ -277,9 +328,11 @@
   addEventListener("scroll", scrolled, { passive: true });
   scrolled();
 
-  addEventListener("hashchange", () => { if (data) drawServices(); });
+  const update = HISTORY ? refreshHistory : refresh;
+  if (HISTORY) $("in-service").addEventListener("change", () => { if (data) drawHistory(); });
+  else addEventListener("hashchange", () => { if (data) drawServices(); });
 
-  refresh();
-  setInterval(() => { if (!document.hidden) refresh(); }, 60_000);
+  update();
+  setInterval(() => { if (!document.hidden) update(); }, 60_000);
   setInterval(drawAge, 20_000);
 })();
