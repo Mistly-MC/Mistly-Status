@@ -4,6 +4,7 @@ repo: Mistly-Status
 
 # A name gives the file names in history/, api/ and badges/ (its slug): the READMEs of the
 # other repositories point at badges/<slug>.json, so keep `slug` when renaming a service.
+# Its group and description on the status page are in page/status.js.
 sites:
   - name: Website
     slug: website
@@ -34,21 +35,8 @@ sites:
     icon: https://mistly.cc/assets/icone.png
     __dangerous__body_down_if_text_missing: "Mistly SMP"
 
-status-website:
-  baseUrl: /Mistly-Status
-  logoUrl: https://mistly.cc/assets/icone.png
-  name: Mistly Status
-  introTitle: "**Is Mistly up?**"
-  introMessage: Live status of the Mistly services, checked from GitHub's servers, so this page stays up even when ours do not.
-  navbar:
-    - title: Status
-      href: /Mistly-Status
-    - title: Mistly
-      href: https://mistly.cc
-    - title: Discord
-      href: https://discord.mistly.cc
-    - title: GitHub
-      href: https://github.com/$OWNER/$REPO
+# The status page is our own (page/), not Upptime's.
+skipGeneratingWebsite: true
 
 # No secret is passed to the checks.
 secrets: []

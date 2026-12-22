@@ -1,0 +1,31 @@
+/* What this page adds to the stylesheets shared with mistly.cc (base, layout, status). */
+.hero{position:relative;isolation:isolate;margin-top:-69px;padding:calc(69px + clamp(40px,7vh,90px)) 0 0}
+.sp-stat strong{min-height:1.6em}
+.links a[aria-current]{border-radius:8px}
+
+/* 30 or 90 days */
+.sp-bars i{outline:0}
+.sp-bars.long{gap:1px}
+.sp-bars.long i{border-radius:2px;min-width:1px}
+html:not(.st-long) .sp-seg [data-days="30"],.st-long .sp-seg [data-days="90"]{color:var(--text);background:rgb(var(--fg-rgb) / .1)}
+.sp-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sp-group:last-child>.sp-axis{padding-bottom:14px}
+
+/* A service opened from a badge (#mist-id) */
+.sp-row.on{background:rgb(var(--fg-rgb) / .05);box-shadow:inset 2px 0 var(--accent)}
+.sp-name strong a:hover{text-decoration:underline;text-underline-offset:3px}
+
+.sp-inc strong a:hover{text-decoration:underline;text-underline-offset:3px}
+.sp-error{margin:0 22px 22px;padding:14px 18px;border:1px dashed color-mix(in srgb,var(--slow) 50%,transparent);font-size:14px;color:var(--text-2)}
+.sp-error:empty{display:none}
+.foot .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nav-right .btn .ic{width:15px;height:15px}
+@media (max-width:760px){
+  .links{display:none}
+  .nav-in{justify-content:space-between}
+}
+@media (max-width:480px){
+  .foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-right .btn{display:none}
+  .sp-seg{margin-left:22px}
+}

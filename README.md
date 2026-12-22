@@ -43,7 +43,8 @@ Uptime monitor and status page of the Mistly services, powered by [Upptime](http
 
 - `.upptimerc.yml` lists the services. Add one there, with its `slug`, and push: the page updates itself.
 - `Uptime CI` checks them every 5 minutes (GitHub can run it later when it is busy). A service that goes down opens an issue, closed when it comes back.
-- `Status page CI` measures the response times and rebuilds the graphs, the table above and the status page, once a day.
+- `page/` is the status page, in the style of [mistly.cc](https://mistly.cc/): plain HTML, CSS and JavaScript that read the results of this repository live, one bar per day.
+- `Status page CI` measures the response times, rebuilds the graphs and the table above, and publishes the page, once a day and on every change.
 - `badges/<slug>.json` holds the state of each service, and `badges/status.json` the overall one, for the READMEs of the other repositories:
 
 ```md
@@ -54,4 +55,4 @@ The monitored addresses are public. No secret is stored here: the workflows only
 
 ## License
 
-The configuration and the Upptime template are under the [MIT License](LICENSE). The data in `history/` is under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+The configuration and the Upptime template are under the [MIT License](LICENSE). The status page in `page/` comes from the Mistly website and is under the [Misty License 1.0](https://github.com/Mistly-MC/Mistly-Web/blob/main/LICENSE.txt); its fonts are under the [Open Font License](page/assets/OFL.txt). The data in `history/` is under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
