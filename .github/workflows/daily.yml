@@ -7,7 +7,8 @@ on:
     branches: [main]
     paths:
       - ".upptimerc.yml"
-      - "assets/**"
+      - "page/**"
+      - "scripts/build-page.sh"
       - ".github/workflows/daily.yml"
   workflow_dispatch:
 
@@ -49,14 +50,12 @@ jobs:
       - name: Refresh the badges
         run: bash scripts/publish-badges.sh
       - name: Build the status page
-        uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
-        with:
-          command: site
+        run: bash scripts/build-page.sh
       - name: Publish the status page
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
         with:
           github_token: ${{ github.token }}
-          publish_dir: site/status-page/__sapper__/export/
+          publish_dir: _site
           force_orphan: true
           user_name: "github-actions[bot]"
           user_email: "41898282+github-actions[bot]@users.noreply.github.com"
