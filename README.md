@@ -8,13 +8,13 @@
 
 Uptime monitor and status page of the Mistly services, powered by [Upptime](https://github.com/upptime/upptime): it runs on GitHub, so it keeps working when our servers do not.
 
-[![Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMistly-MC%2FMistly-Status%2Fmain%2Fbadges%2Fstatus.json&style=flat-square)](https://mistly-mc.github.io/Mistly-Status)
+[![Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMistly-MC%2FMistly-Status%2Fmain%2Fbadges%2Fstatus.json&style=flat-square)](https://status.mistly.cc)
 [![Website](https://img.shields.io/badge/website-mistly.cc-8ab4f8?style=flat-square)](https://mistly.cc/)
 [![Upptime](https://img.shields.io/badge/powered%20by-Upptime-1abc9c?style=flat-square)](https://upptime.js.org)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.mistly.cc)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[**Status page**](https://mistly-mc.github.io/Mistly-Status) · [**Incidents**](https://github.com/Mistly-MC/Mistly-Status/issues?q=label%3Astatus) · [**Website**](https://mistly.cc/) · [**Discord**](https://discord.mistly.cc) · [**Contact**](mailto:hi@mistly.cc) · [**Launcher**](https://github.com/Mistly-MC/Mistly-Launcher)
+[**Status page**](https://status.mistly.cc) · [**Incidents**](https://github.com/Mistly-MC/Mistly-Status/issues?q=label%3Astatus) · [**Website**](https://mistly.cc/) · [**Discord**](https://discord.mistly.cc) · [**Contact**](mailto:hi@mistly.cc) · [**Launcher**](https://github.com/Mistly-MC/Mistly-Launcher)
 
 </div>
 

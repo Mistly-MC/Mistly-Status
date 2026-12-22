@@ -37,6 +37,9 @@ sites:
 
 # The status page is our own (page/), not Upptime's.
 skipGeneratingWebsite: true
+# Only for the links of the README table (the domain itself is in page/CNAME).
+status-website:
+  cname: status.mistly.cc
 
 # No secret is passed to the checks.
 secrets: []
