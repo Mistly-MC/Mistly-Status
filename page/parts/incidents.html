@@ -1,0 +1,30 @@
+<main>
+<section class="hero sp-hero">
+<div class="col banner-wrap">
+@MOON@
+<div class="sp-head" id="sp-hero" data-state="wait">
+<div class="sp-orb wait" id="sp-orb" aria-hidden="true"><i></i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use id="sp-icon" href="#i-refresh"/></svg></div>
+<div class="sp-text"><h1 id="sp-title" aria-live="polite">Loading the incidents</h1>
+<p class="sp-meta" id="sp-age">Reading the history</p></div>
+<div class="sp-stats">
+<div class="sp-stat"><strong id="in-recent">—</strong><span>In the last 90 days</span></div>
+<div class="sp-stat"><strong id="in-total">—</strong><span>Since the start</span></div>
+<div class="sp-stat"><strong id="in-average">—</strong><span>Average duration</span></div>
+<div class="sp-stat"><strong id="in-longest">—</strong><span>Longest</span></div>
+</div>
+</div>
+<noscript><p class="sp-meta">This page needs JavaScript. The same incidents are <a href="https://github.com/Mistly-MC/Mistly-Status/issues?q=label%3Astatus">on GitHub</a>.</p></noscript>
+</div>
+</section>
+<section class="blk sp-sec"><div class="col">
+<div class="sp-bar">
+<h2 class="blk-title">Incident history <sup id="in-count"></sup></h2>
+<label class="in-filter"><span>Service</span><select id="in-service"><option value="">All services</option></select></label>
+</div>
+<p class="sp-error" id="sp-error" role="status"></p>
+<div class="in-list" id="in-list"></div>
+<div class="sp-pad">
+<p class="sp-how">Incidents open and close automatically when a check fails and recovers, so the times are accurate to a few minutes. They are shown in your time zone.</p>
+</div>
+</div></section>
+</main>

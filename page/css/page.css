@@ -47,7 +47,33 @@ html:not(.st-long) .sp-seg [data-days="30"],.st-long .sp-seg [data-days="90"]{co
 .sp-row.on{background:rgb(var(--fg-rgb) / .05);box-shadow:inset 2px 0 var(--accent)}
 .sp-name strong a:hover{text-decoration:underline;text-underline-offset:3px}
 
-.sp-inc strong a:hover{text-decoration:underline;text-underline-offset:3px}
+.sp-groups+.sp-pad{padding-top:22px}
+a.sp-stat:hover span{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.links a[aria-current]{color:var(--text)}
+
+/* ---------- Incident history ---------- */
+.in-filter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.in-filter select{height:36px;padding:0 10px;border:1px solid rgb(var(--fg-rgb) / .16);border-radius:10px;font:500 13px/1 inherit;font-family:inherit;color:var(--text);background:var(--bg)}
+.in-filter select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.in-list{border-top:1px solid var(--line);background:rgb(var(--bg-rgb) / .72)}
+.in-empty{padding:22px}
+.in-month h3{display:flex;align-items:center;gap:8px;margin:0;padding:18px 22px 12px;font-size:15px;font-weight:600;color:var(--text)}
+.in-month h3 .n{padding:1px 7px;border-radius:99px;font:500 11px/16px GeistMono,monospace;color:var(--muted);background:rgb(var(--fg-rgb) / .08)}
+.in-month ol{margin:0;padding:0;list-style:none}
+.in-month li{--s:var(--slow);position:relative;display:grid;grid-template-columns:190px minmax(0,1fr) auto 64px;gap:18px;align-items:center;padding:16px 22px 16px 26px;border-top:1px solid var(--line)}
+.in-month li.down{--s:var(--down)}
+.in-month li::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--s)}
+.in-month li.live{background:color-mix(in srgb,var(--s) 9%,transparent)}
+.in-month li strong{display:block;font-size:14.5px;font-weight:600;color:var(--text)}
+.in-month li div span{font-size:13px;color:var(--muted)}
+.in-time{font:500 14px/1 GeistMono,monospace;color:var(--text-2);white-space:nowrap}
+.in-more{font-size:13px;text-align:right;color:var(--muted)}
+.in-more:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.in-month+.in-month{border-top:1px solid var(--line)}
+.in-list{min-height:300px}
+.in-list+.sp-pad{padding-top:22px;border-top:1px solid var(--line);background:rgb(var(--bg-rgb) / .72)}
+/* A short history must not leave the landscape behind the footer */
+.foot{position:relative;background:var(--bg)}
 .sp-error{margin:0 22px 22px;padding:14px 18px;border:1px dashed color-mix(in srgb,var(--slow) 50%,transparent);font-size:14px;color:var(--text-2)}
 .sp-error:empty{display:none}
 .foot .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -58,11 +84,15 @@ html:not(.st-long) .sp-seg [data-days="30"],.st-long .sp-seg [data-days="90"]{co
   .sp-stat,.sp-stat:nth-child(n){padding:8px 0;border:0}
 }
 @media (max-width:760px){
-  .links{display:none}
-  .nav-right{margin-left:auto}
+  .links{display:flex;margin-left:auto}
+  .links a:last-child,.brand-sub{display:none}
+  .nav-right{margin-left:0}
+  .in-month li{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+  .in-date{grid-row:2}
+  .in-more{grid-row:2;align-self:end}
 }
 @media (max-width:480px){
   .foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav-right .btn{display:none}
-  .sp-seg{margin-left:22px}
+  .sp-seg,.in-filter{margin-left:22px}
 }
