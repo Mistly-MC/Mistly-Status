@@ -1,7 +1,39 @@
 /* What this page adds to the stylesheets shared with mistly.cc (base, layout, status). */
-.hero{position:relative;isolation:isolate;margin-top:-69px;padding:calc(69px + clamp(40px,7vh,90px)) 0 0}
-.sp-stat strong{min-height:1.6em}
-.links a[aria-current]{border-radius:8px}
+/* Blue when everything is fine; amber and red stay for the problems */
+:root{--up:#6f9dff;--wait:#8b93a7}
+:root[data-theme="light"]{--up:#2f66e0;--wait:#6b7280}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--up:#2f66e0;--wait:#6b7280}}
+section[id]{scroll-margin-top:54px}
+
+/* ---------- Bar ---------- */
+.nav{padding-top:0}
+.nav-in,.nav.scrolled .nav-in{gap:12px;height:54px;padding:0 max(38px,calc((100% - var(--col)) / 2 + 22px));border-width:0 0 1px}
+.nav-in{background:rgb(var(--bg-rgb) / .5)}
+.nav.scrolled .nav-in{background:rgb(var(--bg-rgb) / .8);box-shadow:none}
+.brand-sub{padding-left:12px;border-left:1px solid rgb(var(--fg-rgb) / .16);font-size:13.5px;font-weight:500;line-height:18px;color:var(--muted)}
+
+/* ---------- Banner: state and figures in one block ---------- */
+.hero{position:relative;isolation:isolate;margin-top:-55px;padding:55px 0 0}
+.banner-wrap{position:relative;padding:clamp(84px,9vw,116px) 22px clamp(36px,4vw,56px)}
+.banner-moon{position:absolute;z-index:-1;right:64px;top:clamp(26px,3.4vw,44px);width:clamp(84px,8.6vw,112px);filter:drop-shadow(0 0 46px rgb(160 190 255 / .55))}
+.sp-head{--s:var(--up);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 24px;text-align:left;border-radius:18px;border:1px solid color-mix(in srgb,var(--s) 42%,transparent);background:color-mix(in srgb,var(--s) 15%,rgb(var(--bg-rgb) / .84));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sp-head[data-state="slow"]{--s:var(--slow)}
+.sp-head[data-state="down"]{--s:var(--down)}
+.sp-head[data-state="wait"]{--s:var(--wait)}
+.sp-head::before,.sp-stats::before,.sp-stats::after{content:none}
+.sp-orb,.sp-orb.slow,.sp-orb.down,.sp-orb.wait{width:44px;height:44px;background:var(--s);box-shadow:none}
+.sp-orb .ic{width:22px;height:22px}
+.sp-orb:not(.down) i{animation:none}
+.sp-head h1{margin:0;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.03em;line-height:1.2;text-shadow:none}
+.sp-meta{text-shadow:none}
+.sp-stats{display:flex;width:auto;margin:0;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sp-stat{padding:2px 18px}
+.sp-stat:last-child{padding-right:0}
+.sp-stat+.sp-stat{border-left:1px solid rgb(var(--fg-rgb) / .12)}
+.sp-stat strong{font-size:18px}
+.sp-stat span{white-space:nowrap}
+/* The bars stay readable over the landscape */
+.sp-groups{background:rgb(var(--bg-rgb) / .62)}
 
 /* 30 or 90 days */
 .sp-bars i{outline:0}
@@ -20,9 +52,14 @@ html:not(.st-long) .sp-seg [data-days="30"],.st-long .sp-seg [data-days="90"]{co
 .sp-error:empty{display:none}
 .foot .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nav-right .btn .ic{width:15px;height:15px}
+@media (max-width:1020px){
+  .sp-head{grid-template-columns:auto minmax(0,1fr)}
+  .sp-stats{grid-column:1/-1;display:grid}
+  .sp-stat,.sp-stat:nth-child(n){padding:8px 0;border:0}
+}
 @media (max-width:760px){
   .links{display:none}
-  .nav-in{justify-content:space-between}
+  .nav-right{margin-left:auto}
 }
 @media (max-width:480px){
   .foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
