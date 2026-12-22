@@ -7,3 +7,6 @@
 
 # YAML
 *.yml linguist-detectable=true
+
+# The page is assembled line by line by scripts/build-page.sh
+page/**/*.html text eol=lf

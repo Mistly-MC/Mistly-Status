@@ -78,15 +78,16 @@ a.sp-stat:hover span{color:var(--text);text-decoration:underline;text-underline-
 .sp-error:empty{display:none}
 .foot .fcols{grid-template-columns:repeat(3,minmax(0,1fr))}
 .nav-right .btn .ic{width:15px;height:15px}
+/* Three short links: they fit at every width, unlike the ones of mistly.cc */
+.nav .links{display:flex;margin-left:auto}
+.nav .nav-right{margin-left:0}
 @media (max-width:1020px){
   .sp-head{grid-template-columns:auto minmax(0,1fr)}
   .sp-stats{grid-column:1/-1;display:grid}
   .sp-stat,.sp-stat:nth-child(n){padding:8px 0;border:0}
 }
 @media (max-width:760px){
-  .links{display:flex;margin-left:auto}
   .links a:last-child,.brand-sub{display:none}
-  .nav-right{margin-left:0}
   .in-month li{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
   .in-date{grid-row:2}
   .in-more{grid-row:2;align-self:end}
@@ -94,5 +95,7 @@ a.sp-stat:hover span{color:var(--text);text-decoration:underline;text-underline-
 @media (max-width:480px){
   .foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nav-right .btn{display:none}
+  .nav .links a{padding:6px 7px;font-size:13px}
+  .nav-in,.nav.scrolled .nav-in{gap:6px}
   .sp-seg,.in-filter{margin-left:22px}
 }
