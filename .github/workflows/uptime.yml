@@ -1,0 +1,32 @@
+# Checks every service, opens or closes an incident (issue) and refreshes the README badges.
+name: Uptime CI
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: upptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the services
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Check the services
+        uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
+        with:
+          command: update
+        env:
+          GH_PAT: ${{ github.token }}
+      - name: Refresh the badges
+        run: bash scripts/publish-badges.sh

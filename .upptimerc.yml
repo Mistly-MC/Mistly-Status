@@ -1,0 +1,57 @@
+# Upptime configuration: https://upptime.js.org/docs/configuration
+owner: Mistly-MC
+repo: Mistly-Status
+
+# A name gives the file names in history/, api/ and badges/ (its slug): the READMEs of the
+# other repositories point at badges/<slug>.json, so keep `slug` when renaming a service.
+sites:
+  - name: Website
+    slug: website
+    url: https://mistly.cc/
+  - name: Mist ID
+    slug: mist-id
+    url: https://id.mistly.cc/health
+  - name: Launcher updates
+    slug: launcher-updates
+    url: https://mistly.cc/api/launcher/channels
+  - name: Mistly network
+    slug: mistly-network
+    url: https://mistly.cc/api/online
+  - name: Docs
+    slug: docs
+    url: https://docs.mistly.cc/
+  - name: Shop
+    slug: shop
+    url: https://shop.mistly.cc/
+  - name: Bug tracker
+    slug: bug-tracker
+    url: https://mistly.cc/bugs
+  # A real Minecraft status request: the DDoS protection in front of the server keeps its port
+  # open even when the server is down, so a plain TCP check would always be green.
+  - name: Mistly SMP
+    slug: mistly-smp
+    url: https://api.mcstatus.io/v2/status/java/play.mistly.cc
+    icon: https://mistly.cc/assets/icone.png
+    __dangerous__body_down_if_text_missing: "Mistly SMP"
+
+status-website:
+  baseUrl: /Mistly-Status
+  logoUrl: https://mistly.cc/assets/icone.png
+  name: Mistly Status
+  introTitle: "**Is Mistly up?**"
+  introMessage: Live status of the Mistly services, checked from GitHub's servers, so this page stays up even when ours do not.
+  navbar:
+    - title: Status
+      href: /Mistly-Status
+    - title: Mistly
+      href: https://mistly.cc
+    - title: Discord
+      href: https://discord.mistly.cc
+    - title: GitHub
+      href: https://github.com/$OWNER/$REPO
+
+# No secret is passed to the checks.
+secrets: []
+skipTopicsUpdate: true
+skipDescriptionUpdate: true
+skipHomepageUpdate: true
