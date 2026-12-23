@@ -42,7 +42,7 @@ Uptime monitor and status page of the Mistly services, powered by [Upptime](http
 ## How it works
 
 - `.upptimerc.yml` lists the services. Add one there, with its `slug`, and push: the page updates itself.
-- `Uptime CI` checks them every 5 minutes (GitHub can run it later when it is busy). A service that goes down opens an issue, closed when it comes back.
+- `Uptime CI` checks them every 5 minutes, started by a small Cloudflare Worker ([`trigger/`](trigger/)) because GitHub skips most scheduled runs. A service that goes down opens an issue, closed when it comes back.
 - `page/` is the status page, in the style of [mistly.cc](https://mistly.cc/): plain HTML, CSS and JavaScript that read the results of this repository live, one bar per day.
 - `Status page CI` measures the response times, rebuilds the graphs and the table above, and publishes the page, once a day and on every change.
 - `badges/<slug>.json` holds the state of each service, and `badges/status.json` the overall one, for the READMEs of the other repositories:
@@ -51,7 +51,7 @@ Uptime monitor and status page of the Mistly services, powered by [Upptime](http
 ![Status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FMistly-MC%2FMistly-Status%2Fmain%2Fbadges%2Fstatus.json&style=flat-square)
 ```
 
-The monitored addresses are public. No secret is stored here: the workflows only use GitHub's built-in token.
+The monitored addresses are public. No secret is stored here: the workflows only use GitHub's built-in token, and the trigger's token is kept in Cloudflare.
 
 ## License
 
