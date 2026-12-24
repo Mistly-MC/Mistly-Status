@@ -130,17 +130,19 @@
     "url": "https://api.mcstatus.io/v2/status/java/play.mistly.cc",
     "icon": "https://mistly.cc/assets/icone.png",
     "slug": "mistly-smp",
-    "status": "up",
+    "status": "down",
     "uptime": "100.00%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.99%",
     "uptimeWeek": "100.00%",
     "uptimeMonth": "100.00%",
     "uptimeYear": "100.00%",
-    "time": 1603,
-    "timeDay": 1466,
-    "timeWeek": 1603,
-    "timeMonth": 1603,
-    "timeYear": 1603,
-    "dailyMinutesDown": {}
+    "time": 1446,
+    "timeDay": 747,
+    "timeWeek": 1446,
+    "timeMonth": 1446,
+    "timeYear": 1446,
+    "dailyMinutesDown": {
+      "2026-12-24": 0
+    }
   }
 ]
