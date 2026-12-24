@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
   "label": "status",
-  "message": "all systems operational",
-  "color": "2ea44f"
+  "message": "1 service down",
+  "color": "d73a49"
 }
